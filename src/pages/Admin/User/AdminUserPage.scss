@@ -1,0 +1,277 @@
+.admin-user-page {
+  padding: 20px;
+  background-color: #1e1e2f;
+  color: #ffffff;
+
+  .admin-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+
+  .filter-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+
+    label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+
+    select {
+      background-color: #333355;
+      color: #ffffff;
+      border: 1px solid #4caf50;
+      padding: 5px 10px;
+      border-radius: 4px;
+
+      &:focus {
+        outline: none;
+        border-color: #66bb6a;
+      }
+    }
+
+    .filter-button {
+      padding: 8px 16px;
+      background-color: #4caf50;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #66bb6a;
+      }
+    }
+  }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #2a2a40;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #333355;
+      color: #e0e0e0;
+      font-weight: 500;
+      border-bottom: 1px solid #404060;
+    }
+
+    td {
+      color: #c7c7d1;
+      border-bottom: 1px solid #404060;
+
+      &:first-child {
+        font-weight: 500;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #4caf50;
+      }
+    }
+
+    tr:hover {
+      background-color: #3d3d5c;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    background-color: #2a2a40;
+    border-radius: 8px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+
+    .ant-pagination-item,
+    .ant-pagination-prev,
+    .ant-pagination-next {
+      border-color: #4caf50;
+      color: #ffffff;
+
+      &:hover {
+        border-color: #66bb6a;
+        color: #ffffff;
+      }
+    }
+
+    .ant-pagination-item-active {
+      background-color: #4caf50;
+      border-color: #4caf50;
+      color: #ffffff;
+    }
+    
+  }
+  .transaction-button{
+      background-color: #ffffff;
+      color: #000000;
+      border-radius: 6px;
+    }
+    
+.edit-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+  animation: fadeIn 0.3s ease-in-out; 
+}
+
+
+.edit-modal {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+  text-align: center;
+  animation: slideUp 0.3s ease-out; 
+}
+
+.edit-modal h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #333; 
+}
+
+.edit-modal label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.edit-modal select,
+.edit-modal input[type="checkbox"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.edit-modal select:focus,
+.edit-modal input[type="checkbox"]:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.edit-modal button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.edit-modal button:hover {
+  background-color: #0056b3;
+}
+
+.edit-modal button + button {
+  background-color: #ccc;
+  margin-left: 10px;
+}
+
+.edit-modal button + button:hover {
+  background-color: #888;
+}
+
+
+.toast {
+  background-color: #28a745;
+  color: white;
+  padding: 15px 25px;
+  font-size: 1rem;
+  border-radius: 8px;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  opacity: 0;
+  animation: fadeInToast 0.5s ease-in-out forwards, fadeOutToast 0.5s 3s ease-out forwards;
+}
+
+
+@keyframes fadeInToast {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes fadeOutToast {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.excel-button{
+  padding: 8px 16px;
+      background-color: #4caf50;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+} 
+}
